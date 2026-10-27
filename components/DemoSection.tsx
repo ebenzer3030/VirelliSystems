@@ -15,9 +15,9 @@ export default function DemoSection() {
 
         <div className="mx-auto mt-10 max-w-lg">
           <AudioPlayer
-            src="/audio/demo-tellish-studio.mp3"
-            industry="Tellish Studio"
-            callType="Incoming enquiry"
+            src="/audio/demo-telleish-studio-v2.mp3"
+            industry="Telleish Studio"
+            callType="AI Receptionist Demo"
           />
         </div>
 
