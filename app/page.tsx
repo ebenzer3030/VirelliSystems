@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import ProblemSection from "@/components/ProblemSection";
 import DemoSection from "@/components/DemoSection";
 import HowItWorks from "@/components/HowItWorks";
+import TrialSection from "@/components/TrialSection";
 import Features from "@/components/Features";
 import Industries from "@/components/Industries";
 import MidCTA from "@/components/MidCTA";
@@ -19,6 +20,7 @@ export default function HomePage() {
         <Hero />
         <ProblemSection />
         <DemoSection />
+        <TrialSection />
         <HowItWorks />
         <Features />
         <Industries />

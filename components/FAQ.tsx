@@ -4,8 +4,8 @@ import { useState } from "react";
 
 const faqs = [
   {
-    q: "Does Virelli answer calls after hours?",
-    a: "Yes. Virelli is designed to answer calls 24/7, including evenings, weekends and public holidays.",
+    q: "Does Ava answer calls after hours?",
+    a: "Yes. Ava is designed to answer calls 24/7, including evenings, weekends and public holidays.",
   },
   {
     q: "Can Virelli book appointments?",
@@ -20,16 +20,20 @@ const faqs = [
     a: "Yes. Virelli is configured around your services, FAQs and processes so answers reflect how your business actually operates.",
   },
   {
-    q: "Can it work with my existing business number?",
-    a: "In most cases, yes. The exact setup depends on your current phone provider and systems, which we'll confirm during your demo.",
+    q: "Do I need to change my phone number?",
+    a: "No. In most cases you simply forward your existing number to Ava: all calls, after hours only, or just the calls you don't pick up. We'll confirm the setup with your phone provider when we onboard you.",
   },
   {
     q: "Does every business use the same AI setup?",
     a: "No. Each Virelli setup is configured around the specific business it answers for — its services, tone and processes.",
   },
   {
-    q: "How do I hear a demo?",
-    a: "Fill in the short form on this page and we'll get in touch to build a personalised demo for your business.",
+    q: "How does the 7-day free trial work?",
+    a: "Fill in the short form and we'll call you to set Ava up around your business. Then she answers your real calls for 7 days, so you can see exactly how she handles your customers.",
+  },
+  {
+    q: "What happens after the 7 days?",
+    a: "You decide. If you want to keep Ava, we'll walk you through the plans. If not, we switch her off and you owe nothing.",
   },
 ];
 

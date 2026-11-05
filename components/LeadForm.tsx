@@ -13,6 +13,7 @@ const industries: Industry[] = [
   "Health / Dental",
   "Professional Services",
   "Property / Real Estate",
+  "Transport / Logistics",
   "Other",
 ];
 
@@ -76,7 +77,7 @@ export default function LeadForm() {
     } catch {
       setStatus("error");
       setServerError(
-        "Something went wrong sending your details. Please try again, or call us directly."
+        "Something went wrong sending your details. Please try again, or call us on 0411 272 805."
       );
     }
   }
@@ -197,11 +198,11 @@ export default function LeadForm() {
         disabled={status === "submitting"}
         className="tap-target w-full rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-bright disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
       >
-        {status === "submitting" ? "Sending..." : "Get my free demo"}
+        {status === "submitting" ? "Sending..." : "Start my free trial"}
       </button>
 
       <p className="text-center text-xs text-mutedDark">
-        No commitment. We&apos;ll contact you about your Virelli demo.
+        No obligation. We&apos;ll call you to set up your 7-day trial.
       </p>
     </form>
   );

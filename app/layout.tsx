@@ -22,13 +22,13 @@ const siteUrl = "https://www.virellisystems.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Virelli Systems | AI Reception — Never miss the call that becomes the opportunity",
+  title: "Virelli Systems | AI Receptionist — Try Ava free for 7 days",
   description:
-    "Virelli Systems' AI Reception answers your business calls 24/7, handles enquiries, qualifies leads and books appointments — even when you can't. See a free personalised demo.",
+    "Ava, Virelli's AI receptionist, answers your business calls 24/7, handles enquiries, qualifies leads and passes urgent calls to you. Try her free on your real calls for 7 days.",
   openGraph: {
     title: "Virelli Systems | AI Reception",
     description:
-      "Never miss the call that becomes the opportunity. Virelli answers, qualifies and books — 24/7.",
+      "Never miss the call that becomes the opportunity. Try Ava, your AI receptionist, free for 7 days.",
     url: siteUrl,
     siteName: "Virelli Systems",
     locale: "en_AU",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Virelli Systems | AI Reception",
     description:
-      "Never miss the call that becomes the opportunity. Hear a free demo built for your business.",
+      "Never miss the call that becomes the opportunity. Try Ava free for 7 days.",
   },
   icons: {
     // Placeholder favicon — replace public/favicon.ico with your Virelli mark.

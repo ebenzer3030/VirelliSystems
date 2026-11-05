@@ -23,6 +23,9 @@ export default function Header() {
           <a href="#features" className="text-sm text-muted transition-colors hover:text-ink">
             Features
           </a>
+          <a href="#trial" className="text-sm text-muted transition-colors hover:text-ink">
+            Free Trial
+          </a>
           <a href="#faq" className="text-sm text-muted transition-colors hover:text-ink">
             FAQ
           </a>
@@ -32,7 +35,7 @@ export default function Header() {
           href="#lead-form"
           className="tap-target inline-flex items-center rounded-full bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-bright sm:px-5"
         >
-          Get a Free Demo
+          Start free trial
         </a>
       </div>
     </header>

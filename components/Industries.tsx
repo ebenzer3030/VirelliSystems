@@ -8,6 +8,10 @@ const groups = [
     items: ["Dental", "Clinics", "Med spas", "Other appointment-based businesses"],
   },
   {
+    title: "Transport & logistics",
+    items: ["Freight & couriers", "Booking & tracking enquiries", "After-hours dispatch calls", "Other logistics operators"],
+  },
+  {
     title: "Professional services",
     items: ["Real estate", "Property services", "Consulting", "Other service businesses"],
   },
@@ -21,7 +25,7 @@ export default function Industries() {
           Built around your business.
         </h2>
 
-        <div className="mt-12 grid gap-8 sm:grid-cols-3 sm:gap-6">
+        <div className="mt-12 grid gap-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {groups.map((group) => (
             <div key={group.title}>
               <h3 className="text-sm font-medium text-accent-bright">

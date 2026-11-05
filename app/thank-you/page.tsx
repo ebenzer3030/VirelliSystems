@@ -25,14 +25,14 @@ export default function ThankYouPage() {
           </h1>
 
           <p className="mt-6 max-w-md text-base leading-relaxed text-muted sm:text-lg">
-            We&apos;ve received your request. We&apos;ll get in touch to
-            learn a little more about your business and show you what
-            Virelli could sound like answering your calls.
+            We&apos;ve got your details. We&apos;ll call you shortly to learn
+            about your business and get Ava set up for your 7-day free
+            trial.
           </p>
 
           <div className="mt-12 w-full max-w-sm rounded-2xl border border-hairline bg-surface p-8">
             <p className="text-sm font-medium uppercase tracking-wide text-mutedDark">
-              Want to skip the wait?
+              Want to get started sooner?
             </p>
             <a
               href={bookingUrl}
@@ -40,7 +40,7 @@ export default function ThankYouPage() {
               rel="noopener noreferrer"
               className="tap-target mt-5 inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-bright sm:text-base"
             >
-              Book a quick call
+              Book your setup call
             </a>
           </div>
 

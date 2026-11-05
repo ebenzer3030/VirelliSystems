@@ -6,13 +6,13 @@ export default function MidCTA() {
           How many opportunities are disappearing when nobody answers?
         </h2>
         <p className="mx-auto mt-4 max-w-md text-base text-muted sm:text-lg">
-          See what Virelli could sound like handling calls for your business.
+          Find out for free. Let Ava answer your calls for 7 days.
         </p>
         <a
           href="#lead-form"
           className="tap-target mt-8 inline-flex items-center justify-center rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-bright sm:text-base"
         >
-          Build my free demo
+          Start my free trial
         </a>
       </div>
     </section>

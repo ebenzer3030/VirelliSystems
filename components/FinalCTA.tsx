@@ -7,13 +7,14 @@ export default function FinalCTA() {
           available to answer.
         </h2>
         <p className="mx-auto mt-4 max-w-md text-base text-muted sm:text-lg">
-          See what Virelli could sound like for your business.
+          Let Ava answer for 7 days, free. Not worth it? At least you fed
+          your curiosity.
         </p>
         <a
           href="#lead-form"
           className="tap-target mt-8 inline-flex items-center justify-center rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-bright sm:text-base"
         >
-          Get my free demo
+          Start my 7-day free trial
         </a>
 
         <div className="mt-16 border-t border-hairline pt-10">

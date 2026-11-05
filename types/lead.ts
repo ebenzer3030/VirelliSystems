@@ -5,6 +5,7 @@ export type Industry =
   | "Health / Dental"
   | "Professional Services"
   | "Property / Real Estate"
+  | "Transport / Logistics"
   | "Other";
 
 export interface LeadFormData {

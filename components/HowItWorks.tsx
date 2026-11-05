@@ -2,7 +2,7 @@ const steps = [
   {
     number: "01",
     title: "Answer",
-    copy: "Virelli answers incoming calls 24/7 using a natural conversational voice.",
+    copy: "Ava answers incoming calls 24/7 in a natural, friendly Australian voice.",
   },
   {
     number: "02",
@@ -12,7 +12,7 @@ const steps = [
   {
     number: "03",
     title: "Qualify",
-    copy: "Virelli gathers the information your team actually needs.",
+    copy: "Ava gathers the information your team actually needs.",
   },
   {
     number: "04",
