@@ -7,7 +7,6 @@ export default function Footer() {
         </p>
 
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-          {/* Placeholder links — point these at real pages when ready. */}
           <a href="/privacy" className="hover:text-ink">
             Privacy Policy
           </a>
@@ -17,21 +16,16 @@ export default function Footer() {
           <a href="/contact" className="hover:text-ink">
             Contact
           </a>
+          <a href="mailto:berihun@virelli.com.au" className="hover:text-ink">
+            Email us
+          </a>
           <a
-            href="https://instagram.com"
+            href="https://instagram.com/virellisystems"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-ink"
           >
             Instagram
-          </a>
-          <a
-            href="https://facebook.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-ink"
-          >
-            Facebook
           </a>
         </div>
       </div>
