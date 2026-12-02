@@ -14,6 +14,12 @@ import type { LeadSubmission } from "@/types/lead";
 // server console so nothing is silently lost during development.
 // -----------------------------------------------------------------------
 
+const ALLOWED_INTERESTS: string[] = [
+  "Free systems audit",
+  "AI receptionist (7-day free trial)",
+  "Not sure yet",
+];
+
 export async function POST(request: NextRequest) {
   let body: LeadSubmission;
 
@@ -41,6 +47,7 @@ export async function POST(request: NextRequest) {
     businessName: body.businessName.trim(),
     phone: body.phone.trim(),
     industry: body.industry,
+    interest: ALLOWED_INTERESTS.includes(body.interest ?? "") ? body.interest : "Not specified",
     email: body.email?.trim() || undefined,
     attribution: body.attribution ?? {},
     submittedAt: body.submittedAt ?? new Date().toISOString(),

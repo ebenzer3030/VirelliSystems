@@ -8,7 +8,7 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy Policy" updated="5 November 2026">
       <p>
         Virelli Systems (&quot;Virelli&quot;, &quot;we&quot;, &quot;us&quot;) is a Melbourne-based
-        business providing AI receptionist and automation services. We handle
+        business providing AI, automation, software and integration services, including our AI receptionist, Ava. We handle
         personal information in line with the Australian Privacy Principles.
       </p>
 

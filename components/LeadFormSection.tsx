@@ -1,9 +1,9 @@
 import LeadForm from "@/components/LeadForm";
 
 const points = [
-  "Set up for you, around your business",
-  "Keep your existing phone number",
-  "7 days free, no obligation after",
+  "Free systems audit: we find what's worth automating",
+  "Or start a 7-day free trial of Ava, our AI receptionist",
+  "No obligation, no lock-in",
 ];
 
 export default function LeadFormSection() {
@@ -12,16 +12,19 @@ export default function LeadFormSection() {
       <div className="container-content grid gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2 className="text-2xl leading-tight tracking-tight text-ink sm:text-3xl lg:text-4xl">
-            Start your free 7-day trial.
+            Let&apos;s look at your business.
           </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted sm:text-lg">
-            Tell us a little about your business. We&apos;ll call you to set
-            Ava up, then she answers your calls free for 7 days.
+            Tell us a little about your business and what you need. We&apos;ll
+            call you to talk it through.
           </p>
           <ul className="mt-8 space-y-3">
             {points.map((p) => (
               <li key={p} className="flex items-center gap-3 text-sm text-ink sm:text-base">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-white">
+                <span
+                  aria-hidden="true"
+                  className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-white"
+                >
                   ✓
                 </span>
                 {p}

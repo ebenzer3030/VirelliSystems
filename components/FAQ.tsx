@@ -4,36 +4,36 @@ import { useState } from "react";
 
 const faqs = [
   {
-    q: "Does Ava answer calls after hours?",
-    a: "Yes. Ava is designed to answer calls 24/7, including evenings, weekends and public holidays.",
+    q: "What does Virelli actually do?",
+    a: "We design and build systems that take repetitive work off your team: AI agents that answer calls and enquiries, automations that move information between your tools, custom software and dashboards, and integrations between the systems you already use.",
   },
   {
-    q: "Can Virelli book appointments?",
-    a: "Yes, when connected to your scheduling workflow. Exactly how it books depends on the tools your business already uses.",
+    q: "What is the free systems audit?",
+    a: "A conversation (and sometimes a visit) where we look at how work moves through your business: calls, bookings, paperwork, data entry, follow-ups. You get a short list of what's worth automating first and what it would take. No obligation.",
   },
   {
-    q: "Can it transfer calls?",
-    a: "Yes. Important or time-sensitive conversations can be transferred to the right person on your team.",
+    q: "Do I have to replace my current software?",
+    a: "Usually not. We build around the tools you already use and connect them. We only suggest new software when it's clearly the simpler option.",
   },
   {
-    q: "Can it answer questions about my business?",
-    a: "Yes. Virelli is configured around your services, FAQs and processes so answers reflect how your business actually operates.",
+    q: "How much does a custom system cost?",
+    a: "It depends on the scope. We agree the scope and price with you before anything is built, so you know exactly what you're paying for.",
   },
   {
-    q: "Do I need to change my phone number?",
-    a: "No. In most cases you simply forward your existing number to Ava: all calls, after hours only, or just the calls you don't pick up. We'll confirm the setup with your phone provider when we onboard you.",
+    q: "Where does the AI receptionist fit in?",
+    a: "Ava, our AI receptionist, is the quickest way to start. She answers your calls 24/7, handles enquiries and passes urgent calls to you. You can try her free for 7 days, and many businesses add more automation once she's running.",
   },
   {
-    q: "Does every business use the same AI setup?",
-    a: "No. Each Virelli setup is configured around the specific business it answers for — its services, tone and processes.",
+    q: "Do I need to change my phone number for Ava?",
+    a: "No. In most cases you forward your existing number to Ava: all calls, after hours only, or just the calls you don't pick up. We'll confirm the setup with your phone provider when we onboard you.",
   },
   {
-    q: "How does the 7-day free trial work?",
-    a: "Fill in the short form and we'll call you to set Ava up around your business. Then she answers your real calls for 7 days, so you can see exactly how she handles your customers.",
-  },
-  {
-    q: "What happens after the 7 days?",
+    q: "What happens after the 7-day trial?",
     a: "You decide. If you want to keep Ava, we'll walk you through the plans. If not, we switch her off and you owe nothing.",
+  },
+  {
+    q: "Where are you based?",
+    a: "Melbourne, Victoria. We work with Australian businesses and can meet in person around Melbourne.",
   },
 ];
 

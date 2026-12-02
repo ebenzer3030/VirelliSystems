@@ -20,15 +20,19 @@ const inter = Inter({
 
 const siteUrl = "https://www.virellisystems.com";
 
+const title = "Virelli Systems | AI Engineering & Business Systems, Melbourne";
+const description =
+  "Virelli Systems designs and builds custom AI agents, workflow automation, software and integrations for Australian businesses. Book a free systems audit or try our AI receptionist free for 7 days.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Virelli Systems | AI Receptionist — Try Ava free for 7 days",
-  description:
-    "Ava, Virelli's AI receptionist, answers your business calls 24/7, handles enquiries, qualifies leads and passes urgent calls to you. Try her free on your real calls for 7 days.",
+  title,
+  description,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Virelli Systems | AI Reception",
+    title: "Virelli Systems | AI Engineering & Business Systems",
     description:
-      "Never miss the call that becomes the opportunity. Try Ava, your AI receptionist, free for 7 days.",
+      "Custom AI · Automation · Software · Integrations. We engineer smarter ways to work.",
     url: siteUrl,
     siteName: "Virelli Systems",
     locale: "en_AU",
@@ -36,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Virelli Systems | AI Reception",
+    title: "Virelli Systems | AI Engineering & Business Systems",
     description:
-      "Never miss the call that becomes the opportunity. Try Ava free for 7 days.",
+      "Custom AI · Automation · Software · Integrations. We engineer smarter ways to work.",
   },
   icons: {
     // Placeholder favicon — replace public/favicon.ico with your Virelli mark.
@@ -48,6 +52,31 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+};
+
+const organisationSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Virelli Systems",
+  url: siteUrl,
+  description,
+  telephone: "+61 411 272 805",
+  email: "berihun@virelli.com.au",
+  areaServed: "AU",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Melbourne",
+    addressRegion: "VIC",
+    addressCountry: "AU",
+  },
+  sameAs: ["https://www.instagram.com/virellisystems"],
+  knowsAbout: [
+    "AI agents",
+    "AI receptionist",
+    "Workflow automation",
+    "Custom software",
+    "System integrations",
+  ],
 };
 
 export default function RootLayout({
@@ -63,6 +92,10 @@ export default function RootLayout({
         {/* Captures utm_source/medium/campaign/content/term + fbclid into sessionStorage
             so they can be attached to the lead form on submit. See lib/utm.ts */}
         <UtmCapture />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationSchema) }}
+        />
         {children}
       </body>
     </html>

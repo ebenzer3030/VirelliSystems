@@ -7,9 +7,11 @@ export default function TermsPage() {
   return (
     <LegalPage title="Terms" updated="5 November 2026">
       <p>
-        These terms apply to the use of this website and to AI receptionist
-        services provided by Virelli Systems (&quot;Virelli&quot;), including
-        free trials.
+        These terms apply to the use of this website and to services provided
+        by Virelli Systems (&quot;Virelli&quot;), including AI receptionist
+        free trials. Custom builds (automation, software and integrations) are
+        covered by a separate written scope and quote agreed with you before
+        work starts.
       </p>
 
       <h2>7-day free trial</h2>

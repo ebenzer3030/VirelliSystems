@@ -1,11 +1,12 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import ProblemSection from "@/components/ProblemSection";
-import DemoSection from "@/components/DemoSection";
-import HowItWorks from "@/components/HowItWorks";
-import TrialSection from "@/components/TrialSection";
 import Features from "@/components/Features";
+import DemoSection from "@/components/DemoSection";
+import TrialSection from "@/components/TrialSection";
+import HowItWorks from "@/components/HowItWorks";
 import Industries from "@/components/Industries";
+import CaseStudy from "@/components/CaseStudy";
 import MidCTA from "@/components/MidCTA";
 import LeadFormSection from "@/components/LeadFormSection";
 import FAQ from "@/components/FAQ";
@@ -19,11 +20,12 @@ export default function HomePage() {
       <main>
         <Hero />
         <ProblemSection />
+        <Features />
         <DemoSection />
         <TrialSection />
         <HowItWorks />
-        <Features />
         <Industries />
+        <CaseStudy />
         <MidCTA />
         <LeadFormSection />
         <FAQ />

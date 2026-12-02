@@ -26,8 +26,8 @@ export default function ThankYouPage() {
 
           <p className="mt-6 max-w-md text-base leading-relaxed text-muted sm:text-lg">
             We&apos;ve got your details. We&apos;ll call you shortly to learn
-            about your business and get Ava set up for your 7-day free
-            trial.
+            about your business and talk through your free systems audit or
+            your Ava trial.
           </p>
 
           <div className="mt-12 w-full max-w-sm rounded-2xl border border-hairline bg-surface p-8">
@@ -40,7 +40,7 @@ export default function ThankYouPage() {
               rel="noopener noreferrer"
               className="tap-target mt-5 inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-bright sm:text-base"
             >
-              Book your setup call
+              Book a call now
             </a>
           </div>
 

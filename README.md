@@ -1,7 +1,9 @@
-# Virelli Systems — AI Reception landing page
+# Virelli Systems — website
 
-A conversion-focused landing page and lead funnel for Virelli Systems' AI
-Reception product, built for paid Facebook/Instagram traffic.
+Website and lead funnel for Virelli Systems, an AI engineering and
+business-systems consultancy (custom AI agents, workflow automation, custom
+software and integrations). Ava, the AI receptionist, is the flagship
+"start here" product with a 7-day free trial.
 
 Stack: Next.js 14 (App Router) + TypeScript + Tailwind CSS.
 
