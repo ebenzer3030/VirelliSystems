@@ -5,9 +5,16 @@ export type Industry =
   | "Health / Dental"
   | "Professional Services"
   | "Property / Real Estate"
+  | "Transport / Logistics"
   | "Other";
 
+export type Interest =
+  | "Free systems audit"
+  | "AI receptionist (7-day free trial)"
+  | "Not sure yet";
+
 export interface LeadFormData {
+  interest?: Interest;
   fullName: string;
   businessName: string;
   phone: string;

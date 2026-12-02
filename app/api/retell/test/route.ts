@@ -1,6 +1,12 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  // Same protection as /api/retell/demo — not for public use.
+  const auth = req.headers.get("authorization");
+  if (!process.env.VIRELLI_API_SECRET || auth !== `Bearer ${process.env.VIRELLI_API_SECRET}`) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
     const apiKey = process.env.RETELL_API_KEY;
 

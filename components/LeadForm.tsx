@@ -6,17 +6,25 @@ import type { FormErrors } from "@/lib/validation";
 import { validateLeadForm } from "@/lib/validation";
 import { getStoredUtmParams } from "@/lib/utm";
 import { trackLead } from "@/lib/pixel";
-import type { Industry, LeadFormData } from "@/types/lead";
+import type { Industry, Interest, LeadFormData } from "@/types/lead";
 
 const industries: Industry[] = [
   "Trades",
   "Health / Dental",
   "Professional Services",
   "Property / Real Estate",
+  "Transport / Logistics",
   "Other",
 ];
 
+const interests: Interest[] = [
+  "Free systems audit",
+  "AI receptionist (7-day free trial)",
+  "Not sure yet",
+];
+
 const initialForm: LeadFormData = {
+  interest: "Free systems audit",
   fullName: "",
   businessName: "",
   phone: "",
@@ -76,7 +84,7 @@ export default function LeadForm() {
     } catch {
       setStatus("error");
       setServerError(
-        "Something went wrong sending your details. Please try again, or call us directly."
+        "Something went wrong sending your details. Please try again, or call us on 0411 272 805."
       );
     }
   }
@@ -96,6 +104,22 @@ export default function LeadForm() {
           autoComplete="off"
         />
       </div>
+
+      <Field label="What can we help with?" htmlFor="interest">
+        <select
+          id="interest"
+          name="interest"
+          value={form.interest}
+          onChange={(e) => updateField("interest", e.target.value as Interest)}
+          className={inputClass(false)}
+        >
+          {interests.map((opt) => (
+            <option key={opt} value={opt}>
+              {opt}
+            </option>
+          ))}
+        </select>
+      </Field>
 
       <Field
         label="Full name"
@@ -197,11 +221,11 @@ export default function LeadForm() {
         disabled={status === "submitting"}
         className="tap-target w-full rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-bright disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
       >
-        {status === "submitting" ? "Sending..." : "Get my free demo"}
+        {status === "submitting" ? "Sending..." : "Send my details"}
       </button>
 
       <p className="text-center text-xs text-mutedDark">
-        No commitment. We&apos;ll contact you about your Virelli demo.
+        No obligation. We&apos;ll call you to talk it through.
       </p>
     </form>
   );
