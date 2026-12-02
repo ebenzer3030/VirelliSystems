@@ -1,7 +1,7 @@
-// HERWAY partner build. Keep this factual: no invented results or numbers.
+// Transport partner build (client not named at their request). Keep this factual: no invented results or numbers.
 // Add real outcomes (calls handled, hours saved) only once they're measured.
 const built = [
-  "Ava answers HERWAY's calls 24/7",
+  "Ava answers the company's calls 24/7",
   "Collects the caller's enquiry details",
   "Notifies the owners and transfers calls to the right person",
 ];
@@ -20,7 +20,7 @@ export default function CaseStudy() {
           Our work
         </p>
         <h2 className="mt-4 max-w-xl text-2xl leading-tight tracking-tight text-ink sm:text-3xl lg:text-4xl">
-          HERWAY Transport &amp; Logistics
+          A Melbourne transport &amp; logistics company
         </h2>
         <p className="mt-3 inline-flex rounded-full border border-hairline px-3 py-1 text-xs text-muted">
           Partner build · Phase 1
@@ -30,7 +30,7 @@ export default function CaseStudy() {
           <div className="rounded-2xl border border-hairline bg-surface p-6 sm:p-8">
             <h3 className="text-sm font-medium uppercase tracking-wide text-mutedDark">The problem</h3>
             <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-              A Melbourne transport company whose owners are often on the road.
+              The owners are often on the road.
               Customer and partner calls come in at all hours, and every missed
               one is a missed job or a delayed answer.
             </p>
