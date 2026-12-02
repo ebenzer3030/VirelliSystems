@@ -1,4 +1,17 @@
-import AudioPlayer from "@/components/AudioPlayer";
+const abilities = [
+  {
+    title: "Answers 24/7",
+    copy: "Evenings, weekends and public holidays. All calls, after hours only, or just the ones you miss.",
+  },
+  {
+    title: "Handles the enquiry",
+    copy: "Answers questions about your business, qualifies the caller and takes their details.",
+  },
+  {
+    title: "Passes it to you",
+    copy: "Sends you a summary of every call and transfers urgent ones to the right person.",
+  },
+];
 
 export default function DemoSection() {
   return (
@@ -12,24 +25,18 @@ export default function DemoSection() {
             Meet Ava. The easiest first step into AI.
           </h2>
           <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-            Ava answers your calls 24/7, handles enquiries, qualifies leads and
-            passes urgent calls to you. She&apos;s quick to set up, you keep
-            your number, and she&apos;s often the first system we build before
-            automating more of the business.
+            Ava is quick to set up, you keep your number, and she&apos;s often
+            the first system we build before automating more of the business.
           </p>
         </div>
 
-        <div id="demo" className="mt-12 grid max-w-4xl scroll-mt-16 gap-5 md:grid-cols-2">
-          <AudioPlayer
-            src="/audio/demo-telleish-studio-v2.mp3"
-            industry="Beauty studio"
-            callType="Booking enquiry"
-          />
-          <AudioPlayer
-            src="/audio/demo-plumbing.mp3"
-            industry="Plumbing"
-            callType="After-hours emergency call"
-          />
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
+          {abilities.map((a) => (
+            <div key={a.title} className="rounded-2xl border border-hairline bg-surface/80 p-6 backdrop-blur">
+              <h3 className="text-lg font-medium text-ink">{a.title}</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted">{a.copy}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -51,21 +51,6 @@ record or CNAME at your domain registrar). Vercel issues SSL automatically.
 
 ---
 
-## 5. Where to add the demo audio
-
-Add your recording at:
-
-```
-public/audio/demo-plumbing.mp3
-```
-
-The player in `components/DemoSection.tsx` points at this path already. If
-you'd rather use a different filename, update the `src` prop there. Until a
-real file exists, the player shows a "demo audio coming soon" state instead
-of breaking.
-
----
-
 ## 6. Where to add the form webhook / API
 
 Lead submissions post to `app/api/lead/route.ts`, which forwards them to
@@ -150,7 +135,7 @@ All copy lives directly in the section components under `components/`:
 | Header / nav | `components/Header.tsx` |
 | Hero | `components/Hero.tsx` |
 | Problem section | `components/ProblemSection.tsx` |
-| Demo player | `components/DemoSection.tsx`, `components/AudioPlayer.tsx` |
+| Ava (AI receptionist) section | `components/DemoSection.tsx`, `components/TrialSection.tsx` |
 | How it works | `components/HowItWorks.tsx` |
 | Features | `components/Features.tsx` |
 | Industries | `components/Industries.tsx` |
@@ -173,10 +158,10 @@ app/
   thank-you/page.tsx    Post-submit confirmation + booking CTA
   privacy/, terms/, contact/   Placeholder pages linked from the footer
   api/lead/route.ts     Lead submission endpoint (forwards to your webhook)
-components/            All page sections + form + audio player
+components/            All page sections + form
 lib/                   utm.ts, pixel.ts, validation.ts — small focused helpers
 types/                 Shared TypeScript types
-public/                Logo, favicon, demo audio, robots.txt
+public/                Logo, favicon, robots.txt
 ```
 
 ## Notes
