@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 // page is the destination you can point a Meta Ads "Conversion Location"
 // or a Meta Pixel URL-based custom conversion at, if you'd prefer that
 // method instead of (or alongside) the event-based Lead trigger.
-const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL || "#";
+const bookingUrl =
+  process.env.NEXT_PUBLIC_BOOKING_URL || "https://cal.com/virelli-qyl7td/15min";
 
 export default function ThankYouPage() {
   return (

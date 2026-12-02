@@ -51,7 +51,14 @@ record or CNAME at your domain registrar). Vercel issues SSL automatically.
 
 ---
 
-## 6. Where to add the form webhook / API
+## 6. Where form leads go
+
+Leads are emailed via Resend when `RESEND_API_KEY` is set (to
+`LEAD_NOTIFY_EMAIL`, default berihun@virelli.com.au) and also forwarded to
+`LEAD_WEBHOOK_URL` if set. If neither is set the form shows an error rather
+than dropping the lead.
+
+### Webhook details
 
 Lead submissions post to `app/api/lead/route.ts`, which forwards them to
 whatever URL you set as `LEAD_WEBHOOK_URL` (in `.env.local` locally, or in
