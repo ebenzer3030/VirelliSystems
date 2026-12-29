@@ -56,7 +56,7 @@ function SystemVisual() {
   return (
     <div
       aria-hidden="true"
-      className="relative mx-auto w-full max-w-[420px] rounded-[1.8rem] border border-hairline bg-surface p-5 shadow-[0_40px_80px_-30px_rgba(61,92,255,0.35)] sm:p-6"
+      className="relative mx-auto w-full max-w-[420px] rounded-[1.8rem] border border-hairline bg-surface p-5 shadow-[0_40px_80px_-30px_rgba(11,21,51,0.25)] sm:p-6"
     >
       <div className="flex items-center justify-between">
         <p className="text-xs font-medium uppercase tracking-wide text-mutedDark">

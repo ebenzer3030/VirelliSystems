@@ -8,7 +8,7 @@
   }
 
   body {
-    @apply bg-base text-ink font-body antialiased;
+    @apply bg-canvas text-ink font-body antialiased;
   }
 
   h1, h2, h3, h4 {
@@ -20,7 +20,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #6E8CFF;
+    outline: 2px solid #2C46DB;
     outline-offset: 3px;
     border-radius: 2px;
   }

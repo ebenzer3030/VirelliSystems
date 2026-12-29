@@ -11,7 +11,7 @@ const links = [
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline/70 bg-base/85 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-hairline/70 bg-canvas/85 backdrop-blur">
       <div className="container-content flex h-16 items-center justify-between sm:h-[72px]">
         <Link href="/" className="flex items-center gap-2" aria-label="Virelli Systems home">
           <span className="text-lg font-semibold tracking-[0.14em] text-ink sm:text-xl">

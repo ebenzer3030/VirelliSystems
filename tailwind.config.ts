@@ -8,17 +8,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        base: "#05060A",
-        surface: "#0B0D14",
-        surfaceAlt: "#0F1220",
-        hairline: "#1A1F2E",
-        ink: "#F5F7FA",
-        muted: "#8B93A7",
-        mutedDark: "#5B6376",
+        // Not named "base": that would make text-base set a colour as well as a size.
+        canvas: "#F5F7FB",
+        surface: "#FFFFFF",
+        surfaceAlt: "#F1F4FA",
+        hairline: "#DCE1EC",
+        ink: "#0B1533",
+        muted: "#4A5470",
+        mutedDark: "#5F6982",
         accent: {
           DEFAULT: "#3D5CFF",
-          bright: "#6E8CFF",
-          dim: "#1C2B6B",
+          bright: "#2C46DB",
+          dim: "#C5D0FF",
         },
       },
       fontFamily: {
@@ -30,7 +31,7 @@ const config: Config = {
       },
       backgroundImage: {
         "hero-glow":
-          "radial-gradient(60% 60% at 70% 30%, rgba(61,92,255,0.20) 0%, rgba(61,92,255,0) 70%)",
+          "radial-gradient(60% 60% at 70% 30%, rgba(61,92,255,0.12) 0%, rgba(61,92,255,0) 70%)",
       },
       keyframes: {
         waveform: {

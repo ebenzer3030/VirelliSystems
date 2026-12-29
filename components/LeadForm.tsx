@@ -211,7 +211,7 @@ export default function LeadForm() {
       </Field>
 
       {serverError && (
-        <p role="alert" className="text-sm text-red-400">
+        <p role="alert" className="text-sm text-red-600">
           {serverError}
         </p>
       )}
@@ -236,7 +236,7 @@ function inputClass(hasError: boolean): string {
     "tap-target w-full rounded-lg border bg-surfaceAlt px-4 py-3 text-sm text-ink",
     "placeholder:text-mutedDark focus:border-accent",
     "sm:text-base",
-    hasError ? "border-red-400/70" : "border-hairline",
+    hasError ? "border-red-600/70" : "border-hairline",
   ].join(" ");
 }
 
@@ -258,7 +258,7 @@ function Field({
       </label>
       {children}
       {error && (
-        <p role="alert" className="mt-1.5 text-xs text-red-400">
+        <p role="alert" className="mt-1.5 text-xs text-red-600">
           {error}
         </p>
       )}
