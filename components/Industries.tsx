@@ -1,21 +1,17 @@
+import Illustration from "@/components/Illustration";
+
 const groups = [
   {
-    title: "Appointment-based businesses",
-    copy: "Clinics, dental practices, salons and med spas.",
-    items: [
-      "After-hours call answering and booking links",
-      "Reminders and follow-ups",
-      "Integrations with practice and booking software",
-    ],
+    image: "clinic",
+    alt: "A client walking up to a clinic",
+    title: "Clinics, dental and salons",
+    copy: "After-hours calls, bookings and reminders.",
   },
   {
-    title: "Transport & logistics",
-    copy: "Carriers, freight and courier operators.",
-    items: [
-      "24/7 enquiry and dispatch call handling",
-      "Consignment and tracking enquiries",
-      "Document and data flow between partners and your TMS",
-    ],
+    image: "transport",
+    alt: "A truck pulling out of a freight depot",
+    title: "Transport and logistics",
+    copy: "Dispatch calls, tracking enquiries and paperwork.",
   },
 ];
 
@@ -26,24 +22,17 @@ export default function Industries() {
         <h2 className="text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-4xl lg:text-5xl">
           Industries we know
         </h2>
-        <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-16">
+        <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-10">
           {groups.map((g) => (
             <div key={g.title}>
-              <h3 className="text-xl font-bold tracking-[-0.01em] text-ink sm:text-2xl">{g.title}</h3>
-              <p className="mt-2 text-base text-muted">{g.copy}</p>
-              <ul className="mt-5">
-                {g.items.map((item) => (
-                  <li key={item} className="border-t border-grid py-3 text-base text-ink">
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              <Illustration name={g.image} alt={g.alt} />
+              <h3 className="mt-5 text-xl font-bold text-ink sm:text-2xl">{g.title}</h3>
+              <p className="mt-1 text-base text-muted sm:text-lg">{g.copy}</p>
             </div>
           ))}
         </div>
-        <p className="mt-10 max-w-2xl text-base text-muted">
-          Also working with trades, property and professional services. If
-          your business runs on calls, bookings or paperwork, we can help.
+        <p className="mt-10 text-base text-muted">
+          Also working with trades, property and professional services.
         </p>
       </div>
     </section>

@@ -1,24 +1,30 @@
 // Services section (kept in Features.tsx so existing imports keep working).
+import Illustration from "@/components/Illustration";
+
 const services = [
   {
-    title: "Custom AI agents",
-    copy: "Voice and chat agents that answer calls, handle enquiries, qualify leads and pass the right conversations to your team.",
-    examples: ["AI receptionist", "Website chat", "Lead qualification"],
+    image: "agents",
+    alt: "Ava answering a customer who asks for a spot on Thursday",
+    title: "AI agents",
+    copy: "Answer calls and chats, and pass on the ones that need you.",
   },
   {
-    title: "Workflow automation",
-    copy: "We map the repetitive steps in your business and automate them: follow-ups, reminders, data entry, document handling.",
-    examples: ["Follow-up sequences", "Job and booking updates", "Document processing"],
+    image: "automation",
+    alt: "Loose paperwork going into a machine and coming out sorted and ticked off",
+    title: "Automation",
+    copy: "Follow-ups, reminders and paperwork that do themselves.",
   },
   {
-    title: "Custom software & dashboards",
-    copy: "Internal tools built for how you actually work, not how off-the-shelf software assumes you work.",
-    examples: ["Operations dashboards", "Client portals", "Internal tools"],
+    image: "dashboard",
+    alt: "A dashboard on a large screen with the same jobs on a phone",
+    title: "Software & dashboards",
+    copy: "Tools built for how you actually work.",
   },
   {
+    image: "integrations",
+    alt: "Email, calendar, CRM and accounts blocks plugged into one hub",
     title: "Integrations",
-    copy: "Connect the systems you already pay for so information moves on its own instead of being re-typed.",
-    examples: ["CRMs", "Booking systems", "Transport management systems (TMS)", "APIs"],
+    copy: "The systems you already pay for, finally talking.",
   },
 ];
 
@@ -29,24 +35,12 @@ export default function Features() {
         <h2 className="text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-4xl lg:text-5xl">
           What we build
         </h2>
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-          Every build starts with your business, not a template. We pick the
-          simplest system that solves the problem.
-        </p>
-
-        <div className="mt-12">
+        <div className="mt-10 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:gap-x-16 lg:gap-y-20">
           {services.map((s) => (
-            <div
-              key={s.title}
-              className="grid gap-3 border-t border-grid py-7 lg:grid-cols-[1fr_1.3fr_1fr] lg:gap-10 lg:py-9"
-            >
-              <h3 className="text-xl font-bold tracking-[-0.01em] text-ink sm:text-2xl">{s.title}</h3>
-              <p className="text-base leading-relaxed text-muted">{s.copy}</p>
-              <ul className="text-base leading-relaxed text-ink">
-                {s.examples.map((e) => (
-                  <li key={e}>{e}</li>
-                ))}
-              </ul>
+            <div key={s.title}>
+              <Illustration name={s.image} alt={s.alt} />
+              <h3 className="mt-5 text-xl font-bold text-ink sm:text-2xl">{s.title}</h3>
+              <p className="mt-1 text-base text-muted sm:text-lg">{s.copy}</p>
             </div>
           ))}
         </div>
