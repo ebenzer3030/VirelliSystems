@@ -21,24 +21,19 @@ const groups = [
 
 export default function Industries() {
   return (
-    <section className="hairline-top">
+    <section className="bg-surfaceAlt">
       <div className="container-content py-16 sm:py-24">
-        <p className="text-sm font-medium uppercase tracking-[0.12em] text-accent-bright">
-          Who we work with
-        </p>
-        <h2 className="mt-4 max-w-lg text-2xl leading-tight tracking-tight text-ink sm:text-3xl lg:text-4xl">
-          Industries we know.
+        <h2 className="text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-4xl lg:text-5xl">
+          Industries we know
         </h2>
-
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-16">
           {groups.map((g) => (
-            <div key={g.title} className="rounded-2xl border border-hairline bg-surface p-6 sm:p-8">
-              <h3 className="text-lg font-medium text-ink sm:text-xl">{g.title}</h3>
-              <p className="mt-2 text-sm text-muted sm:text-base">{g.copy}</p>
-              <ul className="mt-5 space-y-2.5">
+            <div key={g.title}>
+              <h3 className="text-xl font-bold tracking-[-0.01em] text-ink sm:text-2xl">{g.title}</h3>
+              <p className="mt-2 text-base text-muted">{g.copy}</p>
+              <ul className="mt-5">
                 {g.items.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-muted sm:text-base">
-                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-bright" />
+                  <li key={item} className="border-t border-grid py-3 text-base text-ink">
                     {item}
                   </li>
                 ))}
@@ -46,8 +41,7 @@ export default function Industries() {
             </div>
           ))}
         </div>
-
-        <p className="mt-8 text-sm text-muted sm:text-base">
+        <p className="mt-10 max-w-2xl text-base text-muted">
           Also working with trades, property and professional services. If
           your business runs on calls, bookings or paperwork, we can help.
         </p>

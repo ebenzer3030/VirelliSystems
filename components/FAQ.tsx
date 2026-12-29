@@ -41,13 +41,13 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="hairline-top scroll-mt-16">
+    <section id="faq" className="scroll-mt-16 bg-surfaceAlt">
       <div className="container-content py-16 sm:py-24">
-        <h2 className="text-2xl leading-tight tracking-tight text-ink sm:text-3xl lg:text-4xl">
-          Questions, answered.
+        <h2 className="text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-4xl lg:text-5xl">
+          Common questions
         </h2>
 
-        <div className="mt-10 divide-y divide-hairline border-t border-hairline">
+        <div className="mt-10 divide-y divide-grid border-t border-grid">
           {faqs.map((item, i) => {
             const isOpen = openIndex === i;
             return (
@@ -58,7 +58,7 @@ export default function FAQ() {
                   aria-expanded={isOpen}
                   className="tap-target flex w-full items-center justify-between gap-4 py-5 text-left"
                 >
-                  <span className="text-sm font-medium text-ink sm:text-base">
+                  <span className="text-base font-semibold text-ink sm:text-lg">
                     {item.q}
                   </span>
                   <span
@@ -71,7 +71,7 @@ export default function FAQ() {
                   </span>
                 </button>
                 {isOpen && (
-                  <p className="pb-5 pr-10 text-sm leading-relaxed text-muted sm:text-base">
+                  <p className="pb-5 pr-10 max-w-3xl text-base leading-relaxed text-muted">
                     {item.a}
                   </p>
                 )}

@@ -17,7 +17,7 @@ export default function ContactPage() {
       <Header />
       <main>
         <section className="container-content py-16 sm:py-24">
-          <h1 className="text-3xl tracking-tight text-ink sm:text-4xl">Talk to Virelli</h1>
+          <h1 className="text-4xl font-bold tracking-[-0.02em] text-ink sm:text-4xl">Talk to Virelli</h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
             Want to know what could be automated in your business, or want to
             try Ava, our AI receptionist? Call us, email us, or fill in the
@@ -51,13 +51,13 @@ export default function ContactPage() {
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <a
               href="/#lead-form"
-              className="tap-target inline-flex items-center justify-center rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-bright sm:text-base"
+              className="tap-target inline-flex items-center justify-center rounded-md bg-accent px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-bright sm:text-base"
             >
               Book a free systems audit
             </a>
             <a
               href="/#ava"
-              className="tap-target inline-flex items-center justify-center rounded-full border border-hairline px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:border-muted sm:text-base"
+              className="tap-target inline-flex items-center justify-center rounded-md border border-hairline px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:border-muted sm:text-base"
             >
               Try the AI receptionist
             </a>

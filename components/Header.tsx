@@ -32,7 +32,7 @@ export default function Header() {
 
         <a
           href="/#lead-form"
-          className="tap-target inline-flex items-center rounded-full bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-bright sm:px-5"
+          className="tap-target inline-flex items-center rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-bright sm:px-5"
         >
           <span className="sm:hidden">Free audit</span>
           <span className="hidden sm:inline">Book a free systems audit</span>

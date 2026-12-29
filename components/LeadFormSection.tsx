@@ -8,10 +8,10 @@ const points = [
 
 export default function LeadFormSection() {
   return (
-    <section id="lead-form" className="hairline-top scroll-mt-16 bg-surface/40">
+    <section id="lead-form" className="scroll-mt-16">
       <div className="container-content grid gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
         <div>
-          <h2 className="text-2xl leading-tight tracking-tight text-ink sm:text-3xl lg:text-4xl">
+          <h2 className="text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-4xl lg:text-5xl">
             Let&apos;s look at your business.
           </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted sm:text-lg">

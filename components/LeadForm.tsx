@@ -219,7 +219,7 @@ export default function LeadForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="tap-target w-full rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-bright disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+        className="tap-target w-full rounded-md bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-bright disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
       >
         {status === "submitting" ? "Sending..." : "Send my details"}
       </button>

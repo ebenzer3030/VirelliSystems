@@ -15,29 +15,24 @@ const abilities = [
 
 export default function DemoSection() {
   return (
-    <section id="ava" className="hairline-top scroll-mt-16 bg-hero-glow">
+    <section id="ava" className="scroll-mt-16 bg-ink text-white">
       <div className="container-content py-16 sm:py-24">
-        <div className="max-w-2xl">
-          <p className="text-sm font-medium uppercase tracking-[0.12em] text-accent-bright">
-            Start here · AI receptionist
-          </p>
-          <h2 className="mt-4 text-2xl leading-tight tracking-tight text-ink sm:text-3xl lg:text-4xl">
-            Meet Ava. The easiest first step into AI.
-          </h2>
-          <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-            Ava is quick to set up, you keep your number, and she&apos;s often
-            the first system we build before automating more of the business.
-          </p>
-        </div>
+        <h2 className="max-w-3xl text-3xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-4xl lg:text-5xl">
+          Meet Ava, our AI receptionist. The easiest place to start.
+        </h2>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
+          Ava is quick to set up, you keep your number, and she&apos;s often
+          the first system we build before automating more of the business.
+        </p>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
+        <dl className="mt-12 grid gap-8 md:grid-cols-3 md:gap-10">
           {abilities.map((a) => (
-            <div key={a.title} className="rounded-2xl border border-hairline bg-surface/80 p-6 backdrop-blur">
-              <h3 className="text-lg font-medium text-ink">{a.title}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted">{a.copy}</p>
+            <div key={a.title}>
+              <dt className="text-xl font-bold">{a.title}</dt>
+              <dd className="mt-2 text-base leading-relaxed text-white/75">{a.copy}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

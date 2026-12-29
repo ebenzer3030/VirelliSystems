@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
-import { Sora, Inter } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import MetaPixel from "@/components/MetaPixel";
 import UtmCapture from "@/components/UtmCapture";
 
-const sora = Sora({
+const grotesk = Schibsted_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-sora",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
+  variable: "--font-grotesk",
   display: "swap",
 });
 
@@ -85,7 +78,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-AU" className={`${sora.variable} ${inter.variable}`}>
+    <html lang="en-AU" className={grotesk.variable}>
       <body>
         {/* Fires PageView + carries the pixel base code. See components/MetaPixel.tsx */}
         <MetaPixel />

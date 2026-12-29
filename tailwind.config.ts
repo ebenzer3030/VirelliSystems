@@ -9,10 +9,13 @@ const config: Config = {
     extend: {
       colors: {
         // Not named "base": that would make text-base set a colour as well as a size.
-        canvas: "#F5F7FB",
+        canvas: "#FFFFFF",
+        stage: "#E6E8ED",
         surface: "#FFFFFF",
-        surfaceAlt: "#F1F4FA",
-        hairline: "#DCE1EC",
+        surfaceAlt: "#F2F3F5",
+        hairline: "#DFE2E8",
+        // Lines on the grey sections
+        grid: "#CDD1DA",
         ink: "#0B1533",
         muted: "#4A5470",
         mutedDark: "#5F6982",
@@ -23,29 +26,11 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["var(--font-sora)", "sans-serif"],
-        body: ["var(--font-inter)", "sans-serif"],
+        display: ["var(--font-grotesk)", "sans-serif"],
+        body: ["var(--font-grotesk)", "sans-serif"],
       },
       maxWidth: {
         content: "1180px",
-      },
-      backgroundImage: {
-        "hero-glow":
-          "radial-gradient(60% 60% at 70% 30%, rgba(61,92,255,0.12) 0%, rgba(61,92,255,0) 70%)",
-      },
-      keyframes: {
-        waveform: {
-          "0%, 100%": { transform: "scaleY(0.4)" },
-          "50%": { transform: "scaleY(1)" },
-        },
-        rise: {
-          "0%": { opacity: "0", transform: "translateY(12px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-      },
-      animation: {
-        waveform: "waveform 1.1s ease-in-out infinite",
-        rise: "rise 0.7s ease-out forwards",
       },
     },
   },

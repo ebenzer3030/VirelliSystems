@@ -24,32 +24,27 @@ const services = [
 
 export default function Features() {
   return (
-    <section id="services" className="hairline-top scroll-mt-16 bg-surface/40">
+    <section id="services" className="scroll-mt-16 bg-surfaceAlt">
       <div className="container-content py-16 sm:py-24">
-        <p className="text-sm font-medium uppercase tracking-[0.12em] text-accent-bright">
+        <h2 className="text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-4xl lg:text-5xl">
           What we build
-        </p>
-        <h2 className="mt-4 max-w-xl text-2xl leading-tight tracking-tight text-ink sm:text-3xl lg:text-4xl">
-          Custom AI · Automation · Software · Integrations
         </h2>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
           Every build starts with your business, not a template. We pick the
           simplest system that solves the problem.
         </p>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline sm:grid-cols-2">
+        <div className="mt-12">
           {services.map((s) => (
-            <div key={s.title} className="bg-surface p-6 sm:p-8">
-              <h3 className="text-lg font-medium text-ink sm:text-xl">{s.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">{s.copy}</p>
-              <ul className="mt-5 flex flex-wrap gap-2">
+            <div
+              key={s.title}
+              className="grid gap-3 border-t border-grid py-7 lg:grid-cols-[1fr_1.3fr_1fr] lg:gap-10 lg:py-9"
+            >
+              <h3 className="text-xl font-bold tracking-[-0.01em] text-ink sm:text-2xl">{s.title}</h3>
+              <p className="text-base leading-relaxed text-muted">{s.copy}</p>
+              <ul className="text-base leading-relaxed text-ink">
                 {s.examples.map((e) => (
-                  <li
-                    key={e}
-                    className="rounded-full border border-hairline bg-surfaceAlt px-3 py-1 text-xs text-muted"
-                  >
-                    {e}
-                  </li>
+                  <li key={e}>{e}</li>
                 ))}
               </ul>
             </div>

@@ -6,7 +6,6 @@ import DemoSection from "@/components/DemoSection";
 import TrialSection from "@/components/TrialSection";
 import HowItWorks from "@/components/HowItWorks";
 import Industries from "@/components/Industries";
-import MidCTA from "@/components/MidCTA";
 import LeadFormSection from "@/components/LeadFormSection";
 import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
@@ -24,7 +23,6 @@ export default function HomePage() {
         <TrialSection />
         <HowItWorks />
         <Industries />
-        <MidCTA />
         <LeadFormSection />
         <FAQ />
         <FinalCTA />

@@ -1,82 +1,40 @@
+const rows = [
+  ["Calls go to voicemail after hours", "Every call answered and logged"],
+  ["Enquiries copied between email, CRM and spreadsheets", "Data flows between your tools automatically"],
+  ["Follow-ups depend on someone remembering", "Follow-ups and reminders sent on time"],
+  ["Reports pulled together by hand", "One dashboard showing what matters"],
+];
+
 export default function ProblemSection() {
   return (
-    <section className="hairline-top">
+    <section>
       <div className="container-content py-16 sm:py-24">
-        <div className="max-w-xl">
-          <h2 className="text-2xl leading-tight tracking-tight text-ink sm:text-3xl lg:text-4xl">
-            Your team is doing work a system should be doing.
-          </h2>
-          <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-            Missed calls, details typed into three different tools, follow-ups
-            that slip, paperwork chased by hand. None of it grows the business,
-            but all of it takes time. We find those jobs and build systems
-            that handle them.
-          </p>
-        </div>
+        <h2 className="max-w-3xl text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-ink sm:text-4xl lg:text-5xl">
+          Your team is doing work a system should be doing.
+        </h2>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+          Missed calls, details typed into three different tools, follow-ups
+          that slip, paperwork chased by hand. We find those jobs and build
+          systems that handle them.
+        </p>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 sm:gap-8">
-          <FlowCard
-            tone="muted"
-            title="Today"
-            steps={[
-              "Calls go to voicemail after hours",
-              "Enquiries copied between email, CRM and spreadsheets",
-              "Follow-ups depend on someone remembering",
-              "Reports pulled together by hand",
-            ]}
-          />
-          <FlowCard
-            tone="accent"
-            title="With Virelli"
-            steps={[
-              "Every call answered and logged",
-              "Data flows between your tools automatically",
-              "Follow-ups and reminders sent on time",
-              "One dashboard showing what matters",
-            ]}
-          />
-        </div>
+        <table className="mt-12 w-full table-fixed border-collapse text-left">
+          <thead>
+            <tr className="text-sm text-mutedDark">
+              <th className="w-1/2 pb-3 pr-4 font-medium">Today</th>
+              <th className="w-1/2 pb-3 font-medium">With Virelli</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([today, after]) => (
+              <tr key={today} className="border-t border-hairline align-top">
+                <td className="py-4 pr-4 text-base leading-snug text-muted sm:py-5 sm:text-lg">{today}</td>
+                <td className="py-4 text-base font-semibold leading-snug text-ink sm:py-5 sm:text-lg">{after}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </section>
-  );
-}
-
-function FlowCard({
-  title,
-  steps,
-  tone,
-}: {
-  title: string;
-  steps: string[];
-  tone: "muted" | "accent";
-}) {
-  const isAccent = tone === "accent";
-  return (
-    <div
-      className={`rounded-2xl border p-6 sm:p-8 ${
-        isAccent ? "border-accent/40 bg-accent/[0.06]" : "border-hairline bg-surface"
-      }`}
-    >
-      <p className={`text-sm font-medium ${isAccent ? "text-accent-bright" : "text-mutedDark"}`}>
-        {title}
-      </p>
-      <ul className="mt-5 space-y-4">
-        {steps.map((step) => (
-          <li key={step} className="flex items-start gap-3">
-            <span
-              aria-hidden="true"
-              className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-medium ${
-                isAccent ? "bg-accent text-white" : "bg-hairline text-mutedDark"
-              }`}
-            >
-              {isAccent ? "✓" : "–"}
-            </span>
-            <span className={`text-sm sm:text-base ${isAccent ? "text-ink" : "text-muted"}`}>
-              {step}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

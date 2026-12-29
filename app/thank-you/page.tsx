@@ -21,7 +21,7 @@ export default function ThankYouPage() {
       <Header />
       <main>
         <section className="container-content flex min-h-[70vh] flex-col items-center justify-center py-20 text-center">
-          <h1 className="text-3xl tracking-tight text-ink sm:text-4xl lg:text-5xl">
+          <h1 className="text-4xl font-bold tracking-[-0.02em] text-ink sm:text-4xl lg:text-5xl">
             You&apos;re in.
           </h1>
 
@@ -39,7 +39,7 @@ export default function ThankYouPage() {
               href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="tap-target mt-5 inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-bright sm:text-base"
+              className="tap-target mt-5 inline-flex w-full items-center justify-center rounded-md bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-bright sm:text-base"
             >
               Book a call now
             </a>
