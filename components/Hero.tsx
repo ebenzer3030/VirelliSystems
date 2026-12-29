@@ -16,7 +16,7 @@ export default function Hero() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <a
               href="#lead-form"
-              className="tap-target inline-flex items-center justify-center whitespace-nowrap rounded-md bg-accent px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent-bright"
+              className="tap-target inline-flex items-center justify-center whitespace-nowrap rounded-md bg-accent px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent-hover"
             >
               Book a free systems audit
             </a>

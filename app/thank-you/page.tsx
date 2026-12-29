@@ -39,7 +39,7 @@ export default function ThankYouPage() {
               href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="tap-target mt-5 inline-flex w-full items-center justify-center rounded-md bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-bright sm:text-base"
+              className="tap-target mt-5 inline-flex w-full items-center justify-center rounded-md bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover sm:text-base"
             >
               Book a call now
             </a>

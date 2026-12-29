@@ -19,7 +19,7 @@ const steps = [
 
 export default function TrialSection() {
   return (
-    <section id="trial" className="scroll-mt-16 bg-ink text-white">
+    <section id="trial" className="scroll-mt-16 bg-deep text-white">
       <div className="container-content pb-16 sm:pb-24">
         <div className="grid gap-10 border-t border-white/20 pt-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
@@ -32,7 +32,7 @@ export default function TrialSection() {
             </p>
             <a
               href="#lead-form"
-              className="tap-target mt-8 inline-flex items-center justify-center rounded-md bg-white px-6 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-accent-dim"
+              className="tap-target mt-8 inline-flex items-center justify-center rounded-md bg-white px-6 py-3.5 text-base font-semibold text-navy transition-colors hover:bg-accent-dim"
             >
               Start my 7-day free trial
             </a>

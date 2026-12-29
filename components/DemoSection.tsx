@@ -15,7 +15,7 @@ const abilities = [
 
 export default function DemoSection() {
   return (
-    <section id="ava" className="scroll-mt-16 bg-ink text-white">
+    <section id="ava" className="scroll-mt-16 bg-deep text-white">
       <div className="container-content py-16 sm:py-24">
         <h2 className="max-w-3xl text-3xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-4xl lg:text-5xl">
           Meet Ava, our AI receptionist. The easiest place to start.

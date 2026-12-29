@@ -51,7 +51,7 @@ export default function ContactPage() {
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <a
               href="/#lead-form"
-              className="tap-target inline-flex items-center justify-center rounded-md bg-accent px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-bright sm:text-base"
+              className="tap-target inline-flex items-center justify-center rounded-md bg-accent px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover sm:text-base"
             >
               Book a free systems audit
             </a>

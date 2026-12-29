@@ -7,7 +7,7 @@ export default function FinalCTA() {
         </h2>
         <a
           href="#lead-form"
-          className="tap-target inline-flex shrink-0 items-center justify-center self-start rounded-md bg-white px-6 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-accent-dim lg:self-auto"
+          className="tap-target inline-flex shrink-0 items-center justify-center self-start rounded-md bg-white px-6 py-3.5 text-base font-semibold text-navy transition-colors hover:bg-accent-dim lg:self-auto"
         >
           Book a free systems audit
         </a>

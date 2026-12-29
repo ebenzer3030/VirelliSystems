@@ -26,7 +26,7 @@ const C = {
   navy: 0x0b1533,
   blue: 0x3d5cff,
   paleBlue: 0xb4c2ff,
-  road: 0x4a5163,
+  road: 0x5b606c,
   lamp: 0xffb020,
 };
 
@@ -127,7 +127,7 @@ export function createSystemScene(canvas: HTMLCanvasElement, still = false): Sys
   // Ground only catches shadows, so the page background shows through.
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(60, 60),
-    new THREE.ShadowMaterial({ color: C.navy, opacity: 0.2 }),
+    new THREE.ShadowMaterial({ color: 0x000000, opacity: 0.34 }),
   );
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
