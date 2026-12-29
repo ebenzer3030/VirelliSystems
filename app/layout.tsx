@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import MetaPixel from "@/components/MetaPixel";
 import UtmCapture from "@/components/UtmCapture";
 
-const grotesk = Schibsted_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Kept in the repo so builds never depend on Google Fonts being reachable.
+const grotesk = localFont({
+  src: "./fonts/schibsted-grotesk.woff2",
+  weight: "400 900",
   variable: "--font-grotesk",
   display: "swap",
 });
