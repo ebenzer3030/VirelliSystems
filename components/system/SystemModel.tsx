@@ -12,19 +12,6 @@ type StoryContent = {
 
 const stories: StoryContent[] = [
   {
-    id: "freight",
-    tab: "A freight job",
-    label:
-      "3D model of a freight job moving from a phone call, to Ava, to the job board, to a truck, and back to the office screen",
-    steps: [
-      { title: "9:42 pm. The phone rings.", copy: "The office is shut. The call still gets answered." },
-      { title: "Ava takes the job.", copy: "Pickup, drop-off, pallets and a number to call back." },
-      { title: "It lands on the board.", copy: "Nobody typed it in twice." },
-      { title: "The truck does the run.", copy: "The driver already has the job and the address." },
-      { title: "The docket comes back.", copy: "Proof of delivery is filed and the job is closed." },
-    ],
-  },
-  {
     id: "clinic",
     tab: "A clinic booking",
     label:
@@ -35,6 +22,19 @@ const stories: StoryContent[] = [
       { title: "The spot is booked.", copy: "It goes straight onto the calendar." },
       { title: "The client gets a text.", copy: "Day and time, so they don't forget." },
       { title: "They walk in Thursday.", copy: "A booking you would have missed." },
+    ],
+  },
+  {
+    id: "freight",
+    tab: "A freight job",
+    label:
+      "3D model of a freight job moving from a phone call, to Ava, to the job board, to a truck, and back to the office screen",
+    steps: [
+      { title: "9:42 pm. The phone rings.", copy: "The office is shut. The call still gets answered." },
+      { title: "Ava takes the job.", copy: "Pickup, drop-off, pallets and a number to call back." },
+      { title: "It lands on the board.", copy: "Nobody typed it in twice." },
+      { title: "The truck does the run.", copy: "The driver already has the job and the address." },
+      { title: "The docket comes back.", copy: "Proof of delivery is filed and the job is closed." },
     ],
   },
 ];
@@ -145,7 +145,7 @@ export default function SystemModel() {
 
   const go = (story: number, step: number) => {
     // When paused, show each step partway through, where its action is visible.
-    const still = story === 0 ? [0.3, 0.7, 0.3, 0.45, 0.4] : [0.3, 0.7, 0.3, 0.8, 0.6];
+    const still = stories[story].id === "freight" ? [0.3, 0.7, 0.3, 0.45, 0.4] : [0.3, 0.7, 0.3, 0.8, 0.6];
     clock.current = { story, step, progress: playing.current ? 0 : still[step] };
     setStoryIndex(story);
     setActive(step);
