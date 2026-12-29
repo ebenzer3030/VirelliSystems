@@ -1,23 +1,53 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { SystemScene } from "./scene";
+import type { Story, SystemScene } from "./scene";
 
-const steps = [
-  { title: "9:42 pm. The phone rings.", copy: "The office is shut. The call still gets answered." },
-  { title: "Ava takes the job.", copy: "Pickup, drop-off, pallets and a number to call back." },
-  { title: "It lands on the board.", copy: "Nobody typed it in twice." },
-  { title: "The truck does the run.", copy: "The driver already has the job and the address." },
-  { title: "The docket comes back.", copy: "Proof of delivery is filed and the job is closed." },
+type StoryContent = {
+  id: Story;
+  tab: string;
+  label: string;
+  steps: { title: string; copy: string }[];
+};
+
+const stories: StoryContent[] = [
+  {
+    id: "freight",
+    tab: "A freight job",
+    label:
+      "3D model of a freight job moving from a phone call, to Ava, to the job board, to a truck, and back to the office screen",
+    steps: [
+      { title: "9:42 pm. The phone rings.", copy: "The office is shut. The call still gets answered." },
+      { title: "Ava takes the job.", copy: "Pickup, drop-off, pallets and a number to call back." },
+      { title: "It lands on the board.", copy: "Nobody typed it in twice." },
+      { title: "The truck does the run.", copy: "The driver already has the job and the address." },
+      { title: "The docket comes back.", copy: "Proof of delivery is filed and the job is closed." },
+    ],
+  },
+  {
+    id: "clinic",
+    tab: "A clinic booking",
+    label:
+      "3D model of a missed clinic call going to Ava, onto the calendar, to the client's phone as a text, and the client walking in to the clinic",
+    steps: [
+      { title: "12:40 pm. A missed call.", copy: "Reception is with a client and can't pick up." },
+      { title: "Ava picks up instead.", copy: "She answers their questions and finds a time." },
+      { title: "The spot is booked.", copy: "It goes straight onto the calendar." },
+      { title: "The client gets a text.", copy: "Day and time, so they don't forget." },
+      { title: "They walk in Thursday.", copy: "A booking you would have missed." },
+    ],
+  },
 ];
 
+const STEP_COUNT = 5;
 const STEP_SECONDS = 3.6;
 
 export default function SystemModel() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const clock = useRef({ step: 0, progress: 0 });
+  const clock = useRef({ story: 0, step: 0, progress: 0 });
   const playing = useRef(true);
   const [active, setActive] = useState(0);
+  const [storyIndex, setStoryIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [failed, setFailed] = useState(false);
 
@@ -47,11 +77,16 @@ export default function SystemModel() {
         c.progress += dt / STEP_SECONDS;
         if (c.progress >= 1) {
           c.progress = 0;
-          c.step = (c.step + 1) % steps.length;
+          c.step = (c.step + 1) % STEP_COUNT;
+          if (c.step === 0) {
+            // One story ends, the other begins.
+            c.story = (c.story + 1) % stories.length;
+            setStoryIndex(c.story);
+          }
           setActive(c.step);
         }
       }
-      scene.render(c.step, c.progress, playing.current ? now / 1000 : 0);
+      scene.render(stories[c.story].id, c.step, c.progress, playing.current ? now / 1000 : 0);
       frame = requestAnimationFrame(tick);
     };
     const start = () => {
@@ -108,15 +143,19 @@ export default function SystemModel() {
     };
   }, []);
 
-  const go = (i: number) => {
+  const go = (story: number, step: number) => {
     // When paused, show each step partway through, where its action is visible.
-    clock.current = { step: i, progress: playing.current ? 0 : [0.3, 0.7, 0.3, 0.45, 0.4][i] };
-    setActive(i);
+    const still = story === 0 ? [0.3, 0.7, 0.3, 0.45, 0.4] : [0.3, 0.7, 0.3, 0.8, 0.6];
+    clock.current = { story, step, progress: playing.current ? 0 : still[step] };
+    setStoryIndex(story);
+    setActive(step);
   };
   const toggle = () => {
     playing.current = !playing.current;
     setIsPlaying(playing.current);
   };
+
+  const story = stories[storyIndex];
 
   return (
     <div>
@@ -124,14 +163,28 @@ export default function SystemModel() {
         <canvas
           ref={canvasRef}
           role="img"
-          aria-label="3D model of a freight job moving from a phone call, to Ava, to the job board, to a truck, and back to the office screen"
+          aria-label={story.label}
           className="block aspect-[6/5] w-full cursor-grab touch-pan-y active:cursor-grabbing sm:aspect-[2/1] lg:aspect-[2.3/1]"
         />
       )}
 
       <div className="container-content">
         <div className="flex items-center justify-between gap-4 pb-3">
-          <p className="text-sm text-muted">Example system: one freight job, start to finish.</p>
+          <div role="group" aria-label="Choose an example" className="-ml-2 flex">
+            {stories.map((s, i) => (
+              <button
+                key={s.id}
+                type="button"
+                aria-pressed={i === storyIndex}
+                onClick={() => go(i, 0)}
+                className={`tap-target px-2 text-base font-semibold underline-offset-8 transition-colors ${
+                  i === storyIndex ? "text-ink underline decoration-accent decoration-2" : "text-muted hover:text-ink"
+                }`}
+              >
+                {s.tab}
+              </button>
+            ))}
+          </div>
           {!failed && (
             <button
               type="button"
@@ -143,13 +196,13 @@ export default function SystemModel() {
           )}
         </div>
         <ol className="grid lg:grid-cols-5 lg:gap-6">
-          {steps.map((s, i) => {
+          {story.steps.map((s, i) => {
             const on = i === active;
             return (
-              <li key={s.title}>
+              <li key={i}>
                 <button
                   type="button"
-                  onClick={() => go(i)}
+                  onClick={() => go(storyIndex, i)}
                   aria-current={on ? "step" : undefined}
                   className={`tap-target w-full border-t-2 py-3 text-left transition-colors lg:py-4 ${
                     on ? "border-accent" : "border-grid hover:border-muted"
@@ -159,7 +212,7 @@ export default function SystemModel() {
                     {s.title}
                   </span>
                   <span
-                    className={`mt-1 text-sm leading-snug text-muted lg:block ${on || failed ? "block" : "hidden"}`}
+                    className={`mt-1 min-h-[2.75em] text-sm leading-snug text-muted lg:block ${on || failed ? "block" : "hidden"}`}
                   >
                     {s.copy}
                   </span>
@@ -168,6 +221,7 @@ export default function SystemModel() {
             );
           })}
         </ol>
+        <p className="mt-3 text-sm text-muted">Example systems. Yours is built around how you already work.</p>
       </div>
     </div>
   );

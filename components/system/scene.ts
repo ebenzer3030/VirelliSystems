@@ -1,14 +1,18 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
-// A small 3D model of one freight job moving through a business.
-// Everything on screen is a function of (step, progress), so any moment can be
+// A small 3D model that tells two stories on one set: a freight job, and a
+// missed call that becomes a clinic booking. The phone, Ava and the board are
+// shared; the front half of the set swaps.
+// Everything on screen is a function of (story, step, progress), so any moment can be
 // drawn on its own. That is what makes the step buttons and reduced motion work.
 
 export const STEP_COUNT = 5;
 
+export type Story = "freight" | "clinic";
+
 export type SystemScene = {
-  render: (step: number, progress: number, time: number) => void;
+  render: (story: Story, step: number, progress: number, time: number) => void;
   resize: () => void;
   turn: (dx: number) => void;
   dispose: () => void;
@@ -42,6 +46,11 @@ export function createSystemScene(canvas: HTMLCanvasElement, still = false): Sys
   const scene = new THREE.Scene();
   const world = new THREE.Group();
   scene.add(world);
+  const freightSet = new THREE.Group();
+  const clinicSet = new THREE.Group();
+  world.add(freightSet, clinicSet);
+  // Helpers below add to whichever set is being built.
+  let stage: THREE.Group = world;
 
   scene.add(new THREE.HemisphereLight(0xffffff, 0xc9cfdc, 1.75));
   const sun = new THREE.DirectionalLight(0xffffff, 1.9);
@@ -85,7 +94,7 @@ export function createSystemScene(canvas: HTMLCanvasElement, still = false): Sys
     const g = new THREE.Group();
     g.position.set(x, y, z);
     g.rotation.y = ry;
-    world.add(g);
+    stage.add(g);
     return g;
   };
 
@@ -132,15 +141,18 @@ export function createSystemScene(canvas: HTMLCanvasElement, still = false): Sys
     m.rotation.x = -Math.PI / 2;
     m.position.set(x, y, z);
     m.receiveShadow = true;
-    world.add(m);
+    stage.add(m);
     return m;
   };
   flat(10.4, 0.16, 0, BACK + 1.25, C.paleBlue);
   flat(0.16, 2.35, 5.2, -0.355, C.paleBlue);
+  stage = freightSet;
   // Road between the depot and the customer
   flat(8.1, 1.55, 1.35, FRONT + 0.55, C.road, 0.01);
   for (let i = 0; i < 8; i++) flat(0.5, 0.07, -2.3 + i * 1.05, FRONT + 0.55, C.white, 0.016);
   flat(1.5, 0.16, -3.45, FRONT + 0.55, C.paleBlue);
+
+  stage = world;
 
   // --- 1. Phone --------------------------------------------------------------
   const phone = group(-5.2, 0, BACK, 0.14);
@@ -150,7 +162,7 @@ export function createSystemScene(canvas: HTMLCanvasElement, still = false): Sys
   handset.rotation.x = -0.16;
   phone.add(handset);
   box(handset, [1.5, 2.9, 0.2], [0, 1.45, 0], C.navy, 0.1);
-  const call = (ringing: boolean) => (c: CanvasRenderingContext2D, W: number, H: number) => {
+  const call = (time: string, label: string, ringing: boolean) => (c: CanvasRenderingContext2D, W: number, H: number) => {
     c.fillStyle = ringing ? "#3D5CFF" : "#18213F";
     c.beginPath();
     c.roundRect(0, 0, W, H, 26);
@@ -158,9 +170,9 @@ export function createSystemScene(canvas: HTMLCanvasElement, still = false): Sys
     c.textAlign = "center";
     c.fillStyle = "#fff";
     c.font = font(700, 66);
-    c.fillText("9:42", W / 2, H * 0.24);
+    c.fillText(time, W / 2, H * 0.24);
     c.font = font(500, 30);
-    c.fillText(ringing ? "Incoming call" : "Answered", W / 2, H * 0.36);
+    c.fillText(label, W / 2, H * 0.36);
     if (ringing) {
       for (const [x, col] of [[0.29, "#F04438"], [0.71, "#22B573"]] as const) {
         c.fillStyle = col;
@@ -173,8 +185,12 @@ export function createSystemScene(canvas: HTMLCanvasElement, still = false): Sys
       [22, 48, 76, 40, 62, 30].forEach((h, i) => c.fillRect(W / 2 - 82 + i * 29, H * 0.68 - h / 2, 14, h));
     }
   };
-  const screenOn = panel(handset, [1.32, 2.68], [0, 1.45, 0.106], call(true));
-  const screenOff = panel(handset, [1.32, 2.68], [0, 1.45, 0.106], call(false));
+  const face = (time: string, label: string, ringing = false) =>
+    panel(handset, [1.32, 2.68], [0, 1.45, 0.106], call(time, label, ringing));
+  const faces = {
+    freight: { ringing: face("9:42", "Incoming call", true), after: face("9:42", "Answered") },
+    clinic: { ringing: face("12:40", "Incoming call", true), after: face("12:40", "Sent to Ava") },
+  };
 
   // --- 2. Ava ----------------------------------------------------------------
   const ava = group(-0.3, 0, BACK);
@@ -200,18 +216,22 @@ export function createSystemScene(canvas: HTMLCanvasElement, still = false): Sys
   box(board, [0.5, 0.08, 1.0], [-1.1, 0.04, 0], C.grey);
   box(board, [0.5, 0.08, 1.0], [1.1, 0.04, 0], C.grey);
   box(board, [2.9, 2.2, 0.16], [0, 1.85, 0], C.white, 0.08);
-  panel(board, [2.6, 0.34], [0, 2.7, 0.086], (c, W, H) => {
-    c.fillStyle = "#0B1533";
-    c.font = font(700, 44);
-    c.textBaseline = "middle";
-    c.fillText("Tomorrow", 8, H / 2);
-  });
+  const boardTitle = (text: string) =>
+    panel(board, [2.6, 0.34], [0, 2.7, 0.086], (c, W, H) => {
+      c.fillStyle = "#0B1533";
+      c.font = font(700, 44);
+      c.textBaseline = "middle";
+      c.fillText(text, 8, H / 2);
+    });
+  const titles = { freight: boardTitle("Tomorrow"), clinic: boardTitle("Thursday") };
   const tiles: THREE.Mesh[] = [];
   for (let r = 0; r < 3; r++)
     for (let k = 0; k < 4; k++)
       tiles.push(box(board, [0.56, 0.44, 0.06], [-0.98 + k * 0.655, 2.24 - r * 0.53, 0.1], [0, 1, 3, 4, 7, 9].includes(r * 4 + k) ? C.grey : C.shell, 0.03));
   const jobMat = ownMat(C.blue);
   const jobTile = box(board, [0.56, 0.44, 0.1], [-0.98 + 2 * 0.655, 2.24 - 0.53, 0.14], jobMat, 0.03);
+
+  stage = freightSet;
 
   // --- 4. Depot, truck, customer ---------------------------------------------
   const depot = group(5.75, 0, FRONT - 0.65);
@@ -232,7 +252,7 @@ export function createSystemScene(canvas: HTMLCanvasElement, still = false): Sys
   }
 
   const truck = new THREE.Group();
-  world.add(truck);
+  stage.add(truck);
   box(truck, [3.0, 0.14, 0.72], [0.1, 0.42, 0], C.dark, 0.03);
   box(truck, [2.15, 1.2, 0.98], [0.55, 1.1, 0], C.white, 0.05);
   box(truck, [2.16, 0.16, 1.0], [0.55, 0.78, 0], C.blue, 0.01);
@@ -275,6 +295,98 @@ export function createSystemScene(canvas: HTMLCanvasElement, still = false): Sys
   const doneMat = ownMat(C.blue);
   const doneRow = box(office, [0.62, 0.13, 0.03], [-0.62, 1.52, -0.11], doneMat, 0);
 
+  // --- Clinic set: client's phone, footpath, clinic ---------------------------
+  stage = clinicSet;
+  const PATH_Z = FRONT + 0.75;
+  flat(8.6, 0.95, 0.35, PATH_Z, C.white, 0.01);
+  for (let i = 0; i < 9; i++) flat(0.035, 0.95, -3.1 + i * 0.95, PATH_Z, C.grey, 0.016);
+
+  const mobile = group(5.5, 0, FRONT - 0.35, -0.12);
+  box(mobile, [1.6, 0.14, 0.95], [0, 0.07, 0.1], C.grey, 0.06);
+  const mobileBody = new THREE.Group();
+  mobileBody.position.y = 0.14;
+  mobileBody.rotation.x = -0.16;
+  mobile.add(mobileBody);
+  box(mobileBody, [1.22, 2.35, 0.17], [0, 1.18, 0], C.navy, 0.08);
+  const text = (booked: boolean) => (c: CanvasRenderingContext2D, W: number, H: number) => {
+    c.fillStyle = "#F2F3F5";
+    c.beginPath();
+    c.roundRect(0, 0, W, H, 22);
+    c.fill();
+    c.fillStyle = "#4A5470";
+    c.font = font(600, 28);
+    c.textAlign = "center";
+    c.fillText("Messages", W / 2, 50);
+    if (!booked) return;
+    c.fillStyle = "#3D5CFF";
+    c.beginPath();
+    c.roundRect(16, 84, W - 32, 186, 22);
+    c.fill();
+    c.fillStyle = "#fff";
+    c.textAlign = "left";
+    c.font = font(700, 34);
+    c.fillText("You're", 36, 134);
+    c.fillText("booked", 36, 174);
+    c.font = font(600, 25);
+    c.fillText("Thu 2:30 pm", 36, 230);
+  };
+  const inboxEmpty = panel(mobileBody, [1.06, 2.16], [0, 1.18, 0.09], text(false));
+  const inboxBooked = panel(mobileBody, [1.06, 2.16], [0, 1.18, 0.09], text(true));
+
+  const clinic = group(-4.35, 0, FRONT - 0.55);
+  box(clinic, [3.4, 1.9, 1.7], [0, 0.95, 0], C.white, 0.05);
+  box(clinic, [3.56, 0.14, 1.86], [0, 1.95, 0], C.blue, 0.04);
+  panel(clinic, [1.5, 0.4], [-0.75, 1.62, 0.862], (c, W, H) => {
+    c.fillStyle = "#0B1533";
+    c.font = font(700, 62);
+    c.textBaseline = "middle";
+    c.fillText("Clinic", 6, H / 2);
+  });
+  box(clinic, [1.65, 0.95, 0.05], [-0.65, 0.82, 0.86], C.paleBlue, 0.01);
+  box(clinic, [0.04, 0.95, 0.07], [-0.65, 0.82, 0.87], C.white, 0);
+  box(clinic, [0.92, 1.38, 0.04], [0.95, 0.69, 0.85], C.dark, 0.01);
+  const doorLeft = box(clinic, [0.45, 1.34, 0.05], [0.72, 0.68, 0.885], C.paleBlue, 0.01);
+  const doorRight = box(clinic, [0.45, 1.34, 0.05], [1.18, 0.68, 0.885], C.paleBlue, 0.01);
+
+  const leaf = ownMat(0x5f9b7c);
+  for (const [x, z, k] of [[-1.35, FRONT - 0.75, 1], [0.75, FRONT - 0.95, 1.25], [2.75, FRONT - 0.7, 0.95]]) {
+    const tree = group(x, 0, z);
+    tree.scale.setScalar(k);
+    box(tree, [0.62, 0.3, 0.62], [0, 0.15, 0], C.grey, 0.05);
+    box(tree, [0.1, 0.7, 0.1], [0, 0.6, 0], C.dark, 0.02);
+    const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(0.52, 3), leaf);
+    crown.position.y = 1.25;
+    crown.scale.y = 1.15;
+    crown.castShadow = true;
+    crown.receiveShadow = true;
+    tree.add(crown);
+  }
+
+  // The client, facing the way they walk (towards -x)
+  const person = new THREE.Group();
+  stage.add(person);
+  const round = (geo: THREE.BufferGeometry, m: THREE.Material, y: number, parent: Parent = person) => {
+    const mesh = new THREE.Mesh(geo, m);
+    mesh.position.y = y;
+    mesh.castShadow = true;
+    parent.add(mesh);
+    return mesh;
+  };
+  round(new THREE.CapsuleGeometry(0.17, 0.3, 6, 18), mat(C.blue), 0.78);
+  round(new THREE.SphereGeometry(0.15, 24, 18), ownMat(0xb98263), 1.24);
+  round(new THREE.SphereGeometry(0.162, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.45), mat(C.navy), 1.265).rotation.z = -0.35;
+  const limb = (y: number, z: number, len: number, radius: number, color: number) => {
+    const joint = new THREE.Group();
+    joint.position.set(0, y, z);
+    person.add(joint);
+    round(new THREE.CapsuleGeometry(radius, len, 4, 10), mat(color), -len / 2, joint);
+    return joint;
+  };
+  const legs = [limb(0.55, -0.08, 0.42, 0.07, C.navy), limb(0.55, 0.08, 0.42, 0.07, C.navy)];
+  const arms = [limb(0.95, -0.21, 0.32, 0.05, C.blue), limb(0.95, 0.21, 0.32, 0.05, C.blue)];
+
+  stage = world;
+
   // --- What travels: the job, then the signed docket --------------------------
   const jobCard = new THREE.Group();
   world.add(jobCard);
@@ -310,10 +422,17 @@ export function createSystemScene(canvas: HTMLCanvasElement, still = false): Sys
   const TRUCK_END = 1.0;
   const place = (o: THREE.Object3D, path: THREE.Curve<THREE.Vector3>, t: number) => o.position.copy(path.getPoint(clamp(t)));
 
-  const pose = (step: number, p: number, time: number) => {
+  const DOOR_X = -4.35 + 0.95;
+  const walk = curve([[4.3, 0, PATH_Z], [1.5, 0, PATH_Z], [-2.6, 0, PATH_Z], [DOOR_X, 0, FRONT + 0.55], [DOOR_X, 0, FRONT + 0.32]]);
+
+  // Phone, Ava, board: the same in both stories.
+  const poseShared = (story: Story, step: number, p: number, time: number) => {
     const ringing = step === 0 && p < 0.55;
-    screenOn.visible = ringing;
-    screenOff.visible = !ringing;
+    for (const name of ["freight", "clinic"] as const) {
+      faces[name].ringing.visible = story === name && ringing;
+      faces[name].after.visible = story === name && !ringing;
+      titles[name].visible = story === name;
+    }
     handset.rotation.z = ringing ? Math.sin(time * 34) * 0.022 * (Math.sin(time * 5) > -0.2 ? 1 : 0) : 0;
 
     const talking = (step === 0 && p > 0.55) || step === 1;
@@ -321,9 +440,10 @@ export function createSystemScene(canvas: HTMLCanvasElement, still = false): Sys
       b.scale.y = talking ? 0.3 + 0.7 * Math.abs(Math.sin(time * 5.2 + i * 1.15) * Math.cos(time * 2.1 + i * 0.6)) : 0.14;
     });
 
-    // The job card
+    // The job card. In the clinic story it leaves the board one step later, as a text.
     jobCard.scale.setScalar(1);
     jobCard.visible = false;
+    const leaving = story === "freight" ? 2 : 3;
     if (step === 0 && p > 0.5) {
       jobCard.visible = true;
       place(jobCard, phoneToAva, span(p, 0.55, 1));
@@ -331,19 +451,19 @@ export function createSystemScene(canvas: HTMLCanvasElement, still = false): Sys
     } else if (step === 1) {
       jobCard.visible = true;
       place(jobCard, avaToBoard, span(p, 0.4, 1));
-    } else if (step === 2 && p < 0.99) {
-      jobCard.visible = p > 0.35;
-      const t = span(p, 0.38, 0.95);
-      place(jobCard, boardToDepot, t);
-      jobCard.scale.setScalar(Math.max(0.01, 1 - span(p, 0.88, 0.99)));
+    } else if (step === leaving) {
+      const [from, to] = story === "freight" ? [0.38, 0.95] : [0.02, 0.5];
+      jobCard.visible = p > from - 0.03 && p < to + 0.04;
+      place(jobCard, boardToDepot, span(p, from, to));
+      jobCard.scale.setScalar(Math.max(0.01, 1 - span(p, to - 0.07, to + 0.04)));
     }
 
-    const booked = step > 2 || (step === 2 && p > 0.02);
-    jobTile.visible = booked;
+    jobTile.visible = step > 2 || (step === 2 && p > 0.02);
     const pop = step === 2 ? span(p, 0.02, 0.2) : 1;
     jobTile.scale.setScalar(Math.max(0.01, pop + Math.sin(pop * Math.PI) * 0.35));
+  };
 
-    // The truck
+  const poseFreight = (step: number, p: number, time: number) => {
     const run = step < 3 ? 0 : step === 3 ? span(p, 0.05, 0.85) : 1;
     truck.position.set(TRUCK_START + (TRUCK_END - TRUCK_START) * run, 0, FRONT + 0.55);
     const moving = step === 3 && run > 0 && run < 1;
@@ -366,6 +486,47 @@ export function createSystemScene(canvas: HTMLCanvasElement, still = false): Sys
     });
   };
 
+  const poseClinic = (step: number, p: number) => {
+    const texted = step > 3 || (step === 3 && p > 0.5);
+    inboxBooked.visible = texted;
+    inboxEmpty.visible = !texted;
+    mobileBody.rotation.z = step === 3 && p > 0.5 && p < 0.68 ? Math.sin(p * 260) * 0.018 : 0;
+
+    const t = step === 4 ? clamp(p / 0.82) : 0;
+    walk.getPointAt(t, person.position);
+    const dir = walk.getTangentAt(Math.min(t, 0.999));
+    person.rotation.y = Math.atan2(dir.z, -dir.x);
+    const walking = t > 0 && t < 1;
+    const swing = walking ? Math.sin(t * walk.getLength() * 6.2) * 0.55 : 0;
+    legs[0].rotation.z = swing;
+    legs[1].rotation.z = -swing;
+    arms[0].rotation.z = -swing * 0.7;
+    arms[1].rotation.z = swing * 0.7;
+    person.position.y = walking ? Math.abs(swing) * 0.03 : 0;
+    const open = step === 4 ? span(p, 0.6, 0.76) : 0;
+    doorLeft.position.x = 0.72 - open * 0.4;
+    doorRight.position.x = 1.18 + open * 0.4;
+  };
+
+  // The two sets fold down and up as the stories swap.
+  const fold = { freight: 0, clinic: 0 };
+  let opened = false;
+  const swapSets = (story: Story) => {
+    const other = story === "freight" ? "clinic" : "freight";
+    if (!opened || still) {
+      fold[story] = 1;
+      fold[other] = 0;
+      opened = true;
+    } else {
+      fold[other] = Math.max(0, fold[other] - 0.07);
+      if (fold[other] === 0) fold[story] = Math.min(1, fold[story] + 0.045);
+    }
+    freightSet.visible = fold.freight > 0;
+    clinicSet.visible = fold.clinic > 0;
+    freightSet.scale.y = Math.max(0.001, ease(fold.freight));
+    clinicSet.scale.y = Math.max(0.001, ease(fold.clinic));
+  };
+
   // --- Camera ----------------------------------------------------------------
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 80);
   camera.position.set(7.5, 13, 17);
@@ -375,23 +536,32 @@ export function createSystemScene(canvas: HTMLCanvasElement, still = false): Sys
   let yawTarget = 0;
 
   // On a phone the whole model would be tiny, so the view moves in on each step.
-  const focusPoints: [number, number, number][] = [
-    [-3.1, 1.3, BACK + 0.4],
-    [2.3, 1.2, BACK + 0.5],
-    [5.0, 1.2, -0.6],
-    [1.7, 0.8, FRONT + 0.4],
-    [-3.5, 1.1, FRONT + 0.3],
-  ];
+  const focusPoints: Record<Story, [number, number, number][]> = {
+    freight: [
+      [-3.1, 1.3, BACK + 0.4],
+      [2.3, 1.2, BACK + 0.5],
+      [5.0, 1.2, -0.6],
+      [1.7, 0.8, FRONT + 0.4],
+      [-3.5, 1.1, FRONT + 0.3],
+    ],
+    clinic: [
+      [-3.1, 1.3, BACK + 0.4],
+      [2.3, 1.2, BACK + 0.5],
+      [5.0, 1.2, -0.6],
+      [4.6, 1.2, FRONT - 0.5],
+      [-2.0, 0.9, FRONT + 0.3],
+    ],
+  };
   const frameBox = { cx: 0, cy: 0, half: 1, aspect: 1 };
   const look = new THREE.Vector2();
   const lookTarget = new THREE.Vector2();
   const v = new THREE.Vector3();
   let settled = false;
-  const aim = (step: number) => {
+  const aim = (story: Story, step: number) => {
     const { cx, cy, half, aspect } = frameBox;
     const close = aspect < 1.6;
     if (close) {
-      v.set(...focusPoints[step]).applyMatrix4(world.matrixWorld).applyMatrix4(camera.matrixWorldInverse);
+      v.set(...focusPoints[story][step]).applyMatrix4(world.matrixWorld).applyMatrix4(camera.matrixWorldInverse);
       lookTarget.set(v.x, v.y);
     } else lookTarget.set(cx, cy);
     look.lerp(lookTarget, settled && !still ? 0.06 : 1);
@@ -424,12 +594,18 @@ export function createSystemScene(canvas: HTMLCanvasElement, still = false): Sys
   resize();
 
   return {
-    render(step, progress, time) {
-      pose(step, progress, time);
+    render(story, step, progress, time) {
+      swapSets(story);
+      poseShared(story, step, progress, time);
+      if (story === "freight") poseFreight(step, progress, time);
+      else {
+        docket.visible = false;
+        poseClinic(step, progress);
+      }
       yaw += (yawTarget - yaw) * 0.14;
       world.rotation.y = yaw;
       world.updateMatrixWorld();
-      aim(step);
+      aim(story, step);
       renderer.render(scene, camera);
     },
     resize,
